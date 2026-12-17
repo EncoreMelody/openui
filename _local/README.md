@@ -32,13 +32,22 @@ pwsh -NoProfile -File _local\start-openui.ps1   # 文件站 :3210（Playground �
 pwsh -NoProfile -File _local\stop-openui.ps1
 ```
 
-- 範例 App 走 Gemini 的 OpenAI 相容端點，模型預設是 `gemini-3.5-flash`，可以用 `-Model` 換。
+- 範例 App 走 Gemini 的 OpenAI 相容端點，模型預設是 `gemini-3.5-flash-lite`，可以用 `-Model` 換。
+- 只想重啟其中一個時加 `-Only docs` 或 `-Only example`，啟動和停止腳本都支援。
+
+### 模型比較（2026-12-17，免費金鑰，同一句「阿澄角色卡」提示）
+
+| 模型 | 回一個字 | 整張卡 | 輸出品質 |
+| --- | --- | --- | --- |
+| `gemini-3.5-flash` | 41 秒 | 1.5 到 3 分鐘以上，主人在 Edge 實測時出現 LLM error | 最好，會用 SVG 畫場景 |
+| `gemini-3.5-flash-lite` | 10 秒 | **約 14 秒** | 好，會用 `$state` 和 `@Set` 讓選項在本地直接更新數值與台詞 |
+| `gemini-3.1-flash-lite` | 1 秒 | 約 4 秒 | 較差，會寫出 OpenUI Lang 不支援的自訂函式（數值框會被丟掉） |
 - 金鑰在啟動時從 `GEMINI_API_KEY` 環境變數讀進行程，不寫進任何檔案。
 - PID 與 log 放在 `%LOCALAPPDATA%\openui-vn-lab\`。
 
 ## 已知問題（2026-12-17 實測）
 
 - 第一次開頁面要編譯 1 到 2 分鐘。Turbopack 會一直顯示「waiting for the filesystem to settle」，但不影響使用。
-- Gemini 3.5 Flash 一次回應約 1.5 到 2 分鐘，因為它會先思考。
-- 在 Chrome 測試時，範例 App 的輸入框和範例按鈕對真實點擊沒有反應：React handler 本身正常，用程式直接呼叫就能送出。懷疑是某個擴充套件注入了 `inject-stop-propagation.js`。文件站在同一個瀏覽器裡正常。
+- Gemini 3.5 Flash 太慢，見上方模型比較。
+- 總監那台 Chrome 開範例 App 時，真實點擊進不了 React；主人用 Edge 可以正常點。hydration 警告裡出現 `data-eusoft-scrollable-element`，這是歐路詞典（Eudic）擴充套件插入的屬性，它應該就是注入 `inject-stop-propagation.js` 的那個擴充套件。
 - dev 模式下，react-lang 會自動從 jsDelivr 載入 `@openuidev/devtools@0`，沒有 SRI 完整性驗證。範例 App 照官方原樣保留，我們自己的 App 會改用空殼模組取代。

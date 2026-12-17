@@ -4,7 +4,7 @@
 #
 #   pwsh -NoProfile -File _local\start-openui.ps1            # both
 #   pwsh -NoProfile -File _local\start-openui.ps1 -Only docs
-#   pwsh -NoProfile -File _local\start-openui.ps1 -Only example -Model gemini-3.5-flash
+#   pwsh -NoProfile -File _local\start-openui.ps1 -Only example -Model gemini-3.1-flash-lite
 #
 # Stop with _local\stop-openui.ps1 (kills by PID only).
 
@@ -13,7 +13,8 @@ param(
     [string]$Only = 'all',
     [int]$DocsPort = 3210,
     [int]$ExamplePort = 3220,
-    [string]$Model = 'gemini-3.5-flash',
+    # 2026-12-17 free tier: 3.5-flash ~2-3 min per card (often fails), 3.5-flash-lite ~14 s, 3.1-flash-lite ~4 s (weaker output)
+    [string]$Model = 'gemini-3.5-flash-lite',
     [string]$BaseUrl = 'https://generativelanguage.googleapis.com/v1beta/openai/'
 )
 
