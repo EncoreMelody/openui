@@ -4,7 +4,6 @@
   "private": true,
   "pnpm": {
     "onlyBuiltDependencies": [
-      "@openuidev/lang-core",
       "esbuild",
       "sharp",
       "unrs-resolver"
@@ -43,7 +42,6 @@
     "typescript": "^5"
   },
   "allowScripts": {
-    "@openuidev/lang-core": true,
     "sharp": true,
     "unrs-resolver": true
   }

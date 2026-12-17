@@ -97,18 +97,23 @@ export default function Layout({ children }: LayoutProps<"/">) {
         <PHProvider>
           <RootProvider theme={{ defaultTheme: "light" }}>{children}</RootProvider>
         </PHProvider>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-MZ0TZ82NM2"
-          strategy="lazyOnload"
-        />
-        <Script id="ga-init" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-MZ0TZ82NM2');
-          `}
-        </Script>
+        {/* vn-lab: Google Analytics only when NEXT_PUBLIC_OPENUI_DOCS_ANALYTICS=1 */}
+        {process.env.NEXT_PUBLIC_OPENUI_DOCS_ANALYTICS === "1" && (
+          <>
+            <Script
+              src="https://www.googletagmanager.com/gtag/js?id=G-MZ0TZ82NM2"
+              strategy="lazyOnload"
+            />
+            <Script id="ga-init" strategy="lazyOnload">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-MZ0TZ82NM2');
+              `}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

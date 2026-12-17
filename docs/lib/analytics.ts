@@ -2,7 +2,11 @@ type PostHog = (typeof import("posthog-js"))["default"];
 
 let posthogPromise: Promise<PostHog> | undefined;
 
+// vn-lab: analytics are off unless NEXT_PUBLIC_OPENUI_DOCS_ANALYTICS=1 (local deployments must not report).
+const analyticsEnabled = process.env.NEXT_PUBLIC_OPENUI_DOCS_ANALYTICS === "1";
+
 export function loadPostHog(): Promise<PostHog> {
+  if (!analyticsEnabled) return Promise.reject(new Error("docs analytics disabled"));
   posthogPromise ??= import("posthog-js").then(({ default: posthog }) => {
     posthog.init("phc_3OLW53x09ZTVZSV6BEpj5uycj3ooqR6KOemOjx04e3D", {
       api_host: "https://dgoeivjus9jfp.cloudfront.net",

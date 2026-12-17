@@ -5,13 +5,12 @@ packages:
 # approve-builds. pnpm reads this from a different place per major version, so
 # the same list appears three times: package.json "pnpm" field (<=10.13),
 # onlyBuiltDependencies here (10.14-10.x), allowBuilds here (>=11).
+# vn-lab: @openuidev/lang-core removed from both lists; its postinstall only sends install telemetry.
 onlyBuiltDependencies:
-  - "@openuidev/lang-core"
   - esbuild
   - sharp
   - unrs-resolver
 allowBuilds:
-  "@openuidev/lang-core": true
   esbuild: true
   sharp: true
   unrs-resolver: true
